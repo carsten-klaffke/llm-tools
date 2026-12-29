@@ -76,7 +76,7 @@ def test_match_relevant_embedding():
     }
 
     for query, expected_node in expected_matches.items():
-        matching_ids = match_embedding(TEST_USER, test_queries[query], top_k=1, score_threshold=0.1)
+        matching_ids, _matching_scores = match_embedding(TEST_USER, test_queries[query], "de", top_k=1, score_threshold=0.1)
         assert expected_node in matching_ids, f"'{test_queries[query]}' sollte mit '{expected_node}' matchen"
 
 
@@ -90,7 +90,7 @@ def test_match_irrelevant_embedding():
     ]
 
     for query in irrelevant_queries:
-        matching_ids = match_embedding(TEST_USER, query, top_k=1)
+        matching_ids, _matching_scores = match_embedding(TEST_USER, query, "de", top_k=1)
 
         # Prüfen, ob ein Planeten-Knoten in den Ergebnissen ist
         matched_planets = any(node in SOLAR_SYSTEM_NODES.keys() for node in matching_ids)
